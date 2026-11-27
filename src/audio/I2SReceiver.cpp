@@ -86,8 +86,12 @@ void i2sreceiver_start()
 void i2sreceiver_stop()
 {
     LOGG_DEBUG("i2sreceiver_stop!");
+
     
     i2sreceiver_send("AT+END");
+
+    information.audioPlayer.bluetoothConnectionStateStr = "Not connected";
+    information.audioPlayer.bluetoothMode = BT_NOTCONNECTED;
 }
 
 // ========== AT command stuff ==========

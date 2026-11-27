@@ -21,6 +21,9 @@ class Information_t {
 
             alarm.mode = ALARM_KITCHEN;
             alarm.state = ALARM_STATE_OFF;
+
+            audioPlayer.bluetoothConnectionStateStr = "Not connected";
+            audioPlayer.bluetoothMode = BT_NOTCONNECTED;
         };
 
         struct Clock

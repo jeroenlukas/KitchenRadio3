@@ -1,1 +1,1 @@
-#define KR_VERSION "3.18.2"
+#define KR_VERSION "3.18.3"
