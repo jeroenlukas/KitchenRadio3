@@ -98,6 +98,9 @@ bool secrets_load()
     settings.secrets.wifi_ssid = String(docSecrets["wifi"]["ssid"]);
     settings.secrets.wifi_password = String(docSecrets["wifi"]["password"]);
     settings.secrets.openweathermap_api_key = String(docSecrets["openweathermap"]["api_key"]);
+    settings.secrets.mqtt_server = String(docSecrets["mqtt"]["server"]);
+    settings.secrets.mqtt_user = String(docSecrets["mqtt"]["user"]);
+    settings.secrets.mqtt_password = String(docSecrets["mqtt"]["password"]);
   
     return true;
 }

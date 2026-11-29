@@ -26,8 +26,9 @@ class Flags_t
     struct flagsTickers_t
     {
         bool passed1s;
-        bool passed30min;
         bool passed1min;
+        bool passed5min;
+        bool passed30min;        
         bool passed1h;
         bool passed3h;
         bool passed6h;

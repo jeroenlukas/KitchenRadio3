@@ -23,6 +23,7 @@
 // Ticker callbacks
 void ticker_100ms_cb();
 void ticker_1s_cb();
+void ticker_5m_cb();
 void ticker_30m_cb();
 void ticker_1h_cb();
 void ticker_3h_cb();
@@ -36,8 +37,10 @@ void ticker_displayrefresh_cb();
 // Interval tickers
 TickTwo ticker_100ms(ticker_100ms_cb, 100);
 TickTwo ticker_1s(ticker_1s_cb, ONESECOND);
+TickTwo ticker_5m(ticker_5m_cb, ONEMINUTE * 5);
 TickTwo ticker_30m(ticker_30m_cb, ONEMINUTE * 30);
 TickTwo ticker_1h(ticker_1h_cb, ONEHOUR);
+
 // Add MILLIS for tickers with over 70 minutes interval!
 TickTwo ticker_3h(ticker_3h_cb, ONEHOUR * 3, 0, MILLIS);  
 TickTwo ticker_6h(ticker_6h_cb, ONEHOUR * 6, 0, MILLIS);
@@ -59,6 +62,9 @@ void ticker_100ms_cb()
 
 // Executed every second
 void ticker_1s_cb(){ flags.tickers.passed1s = true; }
+
+
+void ticker_5m_cb(){ flags.tickers.passed5min = true;}
 
 // Executed every 30 minutes
 void ticker_30m_cb(){  flags.tickers.passed30min = true;}
@@ -83,6 +89,7 @@ void tickers_init()
   
   ticker_100ms.start();    
   ticker_1s.start();
+  ticker_5m.start();
   ticker_30m.start();
   ticker_1h.start();
   ticker_3h.start();
@@ -102,7 +109,8 @@ void tickers_displayrefresh_setinterval(uint32_t ms)
 void tickers_handle()
 {
   ticker_100ms.update();
-  ticker_1s.update();  
+  ticker_1s.update(); 
+  ticker_5m.update(); 
   ticker_30m.update();
   ticker_1h.update();
   ticker_3h.update();

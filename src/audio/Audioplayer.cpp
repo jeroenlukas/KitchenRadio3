@@ -14,9 +14,12 @@
 
 #include "../system/Settings.h"
 #include "../hmi/Frontpanel.h"
+#include "../system/MQTT.h"
 
 #include "Webradio.h"
 #include "I2SReceiver.h"
+
+String soundmodes_str[3] = {"Off","Webradio","Bluetooth"};
 
 VS1053Stream vs1053; // final audio output
 
@@ -112,7 +115,6 @@ void audioplayer_handle()
             i2sreceiver_handle();
             break;
         case TESTTONE:
-            //LOGG_DEBUG("tone");
             Testtone_copier.copy();
         default:
             break;
@@ -129,6 +131,8 @@ void audioplayer_volume_set(int volume)
     float vol_log =  (2.5 * 20 * log10((float)volume))/100;
     
     vs1053.setVolume(vol_log);
+
+    mqtt_publish(settings.deviceName + "/volume/state", String(volume));
 }
 
 void audioplayer_mode_set(soundMode_t mode)
@@ -198,6 +202,8 @@ void audioplayer_mode_set(soundMode_t mode)
 
     frontpanel_leds_handle();
     information.audioPlayer.changing = false;
+
+    mqtt_publish(settings.deviceName + "/soundmode/state", String(soundmodes_str[mode]));
 
 }
 

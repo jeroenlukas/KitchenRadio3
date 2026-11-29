@@ -25,6 +25,7 @@
 #include "src/webserver/Webserver.h"
 #include "src/system/Logger.h"
 #include "src/system/Profiler.h"
+#include "src/system/MQTT.h"
 
 #include "src/audio/Webradio.h"
 #include "src/audio/Audioplayer.h"
@@ -208,6 +209,10 @@ void setup()
   log_boot("Start tickers");
   tickers_init();
 
+  // MQTT
+  log_boot("Start MQTT");
+  mqtt_begin();
+
   // Finish
   information.system.bootTimeSeconds = millis() / 1000;
   log_boot("Init done! Boot took " + String(information.system.bootTimeSeconds) + " s" );
@@ -242,6 +247,9 @@ void loop()
 
   // Handle buttons etc
   //frontpanel_handle();  
+
+  // MQTT
+  mqtt_handle();
   
   // Update tickers
   tickers_handle();

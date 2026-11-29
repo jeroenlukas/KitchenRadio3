@@ -56,4 +56,5 @@ void time_update()
     information.clock.minute = tzLocal.minute(TIME_NOW, LOCAL_TIME);
     information.clock.timeShort = tzLocal.dateTime("H:i"); 
     information.clock.dateMid = tzLocal.dateTime("D j M");
+    information.clock.dateMid.toUpperCase();
 }

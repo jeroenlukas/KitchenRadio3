@@ -25,6 +25,9 @@ class Settings_t {
           String wifi_ssid;
           String wifi_password;
           String openweathermap_api_key;
+          String mqtt_server;
+          String mqtt_user;
+          String mqtt_password;
         };
 
         struct Audio_t

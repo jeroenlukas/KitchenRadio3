@@ -15,6 +15,7 @@
 #include "../system/Logger.h"
 #include "../system/Filemanager.h"
 #include "../system/Profiler.h"
+#include "../system/MQTT.h"
 
 #include "Display.h"
 #include "Buzzer.h"
@@ -49,6 +50,7 @@ Command cmd_mem;
 Command cmd_profiler;
 Command cmd_popup;
 Command cmd_testtone;
+Command cmd_mqtt;
 
 void cli_begin();
 void cli_handle();
@@ -368,6 +370,14 @@ void cb_weather(cmd* c)
         weather_retrieve_40();
 }
 
+void cb_mqtt(cmd* c)
+{
+    Command cmd(c);
+
+    if(cmd.getArgument("publish_info").isSet())
+        mqtt_publish_information();
+}
+
 void cb_help(cmd* c)
 {
     LOGG_INFO("--- Commands ---");
@@ -566,6 +576,11 @@ void cli_begin(void)
     // > time
     cmd_time = kr_cli.addCmd("time", cb_time);
     cmd_time.setDescription("- Update time from the internet");
+
+    // > mqtt
+    cmd_mqtt = kr_cli.addCmd("mqtt", cb_mqtt);
+    cmd_mqtt.addFlagArgument("publish_info");
+    cmd_mqtt.setDescription("- Control MQTT");
 
 
 }

@@ -3,4 +3,4 @@ src/configuration/ConfigSecrets.h
 
 build/
 
-data/settings/secrets.yaml
+.vscode/c_cpp_properties.json

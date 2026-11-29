@@ -16,6 +16,7 @@
 #include "../information/Time.h"
 #include "../system/Tickers.h"
 #include "../hmi/Lamp.h"
+#include "../system/MQTT.h"
 
 #include "../hmi/Alarm.h"
 #include "../system/Logger.h"
@@ -88,10 +89,11 @@ void events_tickers()
   }
 
   // Execute every minute
-  if(flags.tickers.passed1min)
+  if(flags.tickers.passed5min)
   {
-    flags.tickers.passed1min = false;
+    flags.tickers.passed5min = false;
     // ..
+    mqtt_publish_information();
   }
 
   // Execute every half hour
@@ -166,7 +168,10 @@ void events_encoders()
     }
     else {
       if(information.audioPlayer.volume > 3) 
+      {
         audioplayer_volume_set(information.audioPlayer.volume - 3);
+        //mqtt_publish("kr_set_volume", String(information.audioPlayer.volume - 3));
+      }
     }
   
   }
@@ -184,7 +189,10 @@ void events_encoders()
     else {    
       
       if(information.audioPlayer.volume < 100) 
+      {
         audioplayer_volume_set(information.audioPlayer.volume + 3);
+       // mqtt_publish("kr_set_volume", String(information.audioPlayer.volume - 3));
+      }
     }
   }
 
