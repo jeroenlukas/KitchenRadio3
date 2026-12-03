@@ -47,8 +47,6 @@ void webradio_init()
     // Resize circular buffer
     circBuffer.resize(CONF_WEBRADIO_BUFFERSIZE);
 
-    gUrl = "http://samcloud.spacial.com/api/listen?sid=93462&m=sc&rid=168006";
-
     // Setup callback
     streamUrl.setMetadataCallback(webradio_metadata_cb);    
 }
@@ -122,6 +120,7 @@ bool webradio_connect(int station_idx)
 
       // Set the station name as metadata title. If the station does not provide metadata (yet), at least something is shown about the station.
       information.webRadio.metadataName = stations[station_idx].name;
+      info_update_audiotitle();
       
       return true;      
   }
@@ -148,6 +147,7 @@ void webradio_disconnect()
         // Clear the metadata
         information.webRadio.metadataName = "";
         information.webRadio.metadataTitle = "";
+        info_update_audiotitle();
     }
 }
 
@@ -163,4 +163,6 @@ void webradio_metadata_cb(MetaDataType type, const char* str, int len)
 
   // Title info changed, so reset the scrolling
   display_reset_scroll();
+
+  info_update_audiotitle();
 }

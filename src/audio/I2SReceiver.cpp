@@ -92,6 +92,8 @@ void i2sreceiver_stop()
 
     information.audioPlayer.bluetoothConnectionStateStr = "Not connected";
     information.audioPlayer.bluetoothMode = BT_NOTCONNECTED;
+
+    info_update_audiotitle();
 }
 
 // ========== AT command stuff ==========
@@ -188,4 +190,6 @@ void i2sreceiver_command_parse(String command)
   // Mute if not playing  
   if(information.audioPlayer.soundMode == BLUETOOTH)
     audioplayer_pa_mute(information.audioPlayer.bluetoothMode == BT_PLAYING ? false : true);
+
+  info_update_audiotitle();
 }

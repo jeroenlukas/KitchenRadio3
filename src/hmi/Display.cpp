@@ -139,10 +139,7 @@ void display_draw_home()
       u8g2.setFont(FONT_AUDIO);
       if (information.webRadio.station_index == information.webRadio.station_index_select) {
         u8g2.setClipWindow(POSX_AUDIO, 43, 224, 64);
-        if (information.webRadio.metadataTitle != "")
-          display_audio_title_width = u8g2.drawStr(POSX_AUDIO + display_audio_title_scroll_offset, POSY_AUDIO, String(information.webRadio.metadataName + " | " + information.webRadio.metadataTitle).c_str());
-        else
-          display_audio_title_width = u8g2.drawStr(POSX_AUDIO + display_audio_title_scroll_offset, POSY_AUDIO, String(information.webRadio.metadataName).c_str());
+        display_audio_title_width = u8g2.drawStr(POSX_AUDIO + display_audio_title_scroll_offset, POSY_AUDIO, String(information.audioPlayer.title).c_str());
         u8g2.setMaxClipWindow();
       } 
       else  // Draw select station
@@ -157,10 +154,7 @@ void display_draw_home()
       // Draw bluetooth title in clipwindow
       u8g2.setFont(FONT_AUDIO);
       u8g2.setClipWindow(POSX_AUDIO, 43, 222, 64);
-      if ((information.audioPlayer.bluetoothMode == BT_PLAYING) || (information.audioPlayer.bluetoothMode == BT_PAUSED) && (information.audioPlayer.bluetoothArtist != ""))
-        display_audio_title_width = u8g2.drawStr(POSX_AUDIO + display_audio_title_scroll_offset, POSY_AUDIO, String(information.audioPlayer.bluetoothArtist + " - " + information.audioPlayer.bluetoothTitle).c_str());
-      else
-        display_audio_title_width = u8g2.drawStr(POSX_AUDIO + display_audio_title_scroll_offset, POSY_AUDIO, String(information.audioPlayer.bluetoothConnectionStateStr).c_str());
+      display_audio_title_width = u8g2.drawStr(POSX_AUDIO + display_audio_title_scroll_offset, POSY_AUDIO, String(information.audioPlayer.title).c_str());
       u8g2.setMaxClipWindow();
 
       // Draw audio state icon
@@ -375,6 +369,10 @@ void display_draw() {
 
   u8g2.firstPage();
   do {
+
+    // Show frame around screen
+    // u8g2.drawFrame(0,0, WIDTH_SCREEN, HEIGHT_SCREEN);
+
     if (menuMgr.isActive()) 
     {
       display_draw_menu();
@@ -393,6 +391,8 @@ void display_draw() {
       u8g2.drawFrame(POSX_CENTER - (len / 2), POSY_CENTER -10 , len + 10, 16);
       u8g2.drawStr(POSX_CENTER - (len / 2) + 5, POSY_CENTER, (popup_message).c_str());
     }
+    
+    
 
   } while (u8g2.nextPage());
 

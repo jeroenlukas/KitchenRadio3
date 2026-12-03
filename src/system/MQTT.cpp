@@ -16,6 +16,8 @@
 WiFiClient wifiClient;
 PubSubClient mqttClient(wifiClient);
 
+void mqtt_publish(String topic, String payload);
+
 bool discovery_published = false;
 
 void mqtt_publish_discovery()
@@ -67,12 +69,19 @@ void mqtt_publish_discovery()
     doc["components"]["soundmode"]["p"] = "select";
     doc["components"]["soundmode"]["unique_id"] = settings.deviceName + "_soundmode";
     doc["components"]["soundmode"]["name"] = "Sound mode";
-    //doc["components"]["soundmode"]["unit_of_measurement"] = "%";
     doc["components"]["soundmode"]["command_topic"] = settings.deviceName + "/soundmode/set";
     doc["components"]["soundmode"]["state_topic"] = settings.deviceName + "/soundmode/state";
     doc["components"]["soundmode"]["options"][0] = "Off";
     doc["components"]["soundmode"]["options"][1] = "Webradio";
     doc["components"]["soundmode"]["options"][2] = "Bluetooth";
+
+    // Audio title
+    doc["components"]["audiotitle"]["p"] = "sensor";    
+    doc["components"]["audiotitle"]["unique_id"] = settings.deviceName + "_audiotitle";
+    doc["components"]["audiotitle"]["name"] = "Audio title";    
+    doc["components"]["audiotitle"]["state_topic"] = settings.deviceName + "/audiotitle/state";
+    //doc["components"]["audiotitle"]["device_class"] = null;
+    
 
     serializeJson(doc, payload_discovery);
 
@@ -91,11 +100,14 @@ void mqtt_publish_information()
 
     doc["temperature"] = String(information.system.coreTemperature);
     doc["ambient_light"] = String(information.system.ldr);
+    //doc["audiotitle"] = String("HAllo tetst");
 
     serializeJson(doc, payload);
 
     LOGG_DEBUG("Publish info: " + payload + " to " + topic);
     mqttClient.publish(topic.c_str(), payload.c_str());
+
+    //mqtt_publish(settings.deviceName + "/audiotitle/state", "sdfpsodfsdsfd poep");
 }
 
 void mqtt_receive_cb(char* topic_c, uint8_t* payload_c, size_t plength) 

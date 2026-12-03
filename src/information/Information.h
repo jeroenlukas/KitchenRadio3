@@ -9,6 +9,8 @@ enum lampEffectType_t { EFFECT_NONE, EFFECT_RAINBOW, EFFECT_DOUBLERAINBOW, EFFEC
 enum alarmMode_t { ALARM_KITCHEN, ALARM_WAKEUP};
 enum alarmState_t { ALARM_STATE_OFF, ALARM_STATE_COUNTDOWN, ALARM_STATE_PAUSED, ALARM_STATE_BUZZING };
      
+void info_update_audiotitle();
+
 class Information_t {
     public:
         Information_t()
@@ -83,6 +85,8 @@ class Information_t {
             int8_t bluetoothRSSI;
 
             uint32_t testToneFrequency;
+
+            String title;
         };
 
         struct Lamp
